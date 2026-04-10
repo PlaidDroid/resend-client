@@ -24,8 +24,7 @@ interface EmailClientLayoutProps {
 
 export function EmailClientLayout({ children, activeView, onViewChange }: EmailClientLayoutProps) {
   const [apiKeyConfigured, setApiKeyConfigured] = useState(false);
-  // Use typeof window check directly to avoid setState in effect
-  const mounted = typeof window !== 'undefined';
+  const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const [composeOpen, setComposeOpen] = useState(false);
@@ -45,6 +44,8 @@ export function EmailClientLayout({ children, activeView, onViewChange }: EmailC
 
   // Check API key on mount and when settings might change
   useEffect(() => {
+    setMounted(true);
+
     const checkApiKey = () => {
       setApiKeyConfigured(hasApiKey());
     };
